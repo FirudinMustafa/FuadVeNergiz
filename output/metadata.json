@@ -1,0 +1,14 @@
+{
+  "target_item": "85123A",
+  "feature_period": "2011-11",
+  "label_period": "2011-12",
+  "train_samples": 9003,
+  "test_samples": 371,
+  "n_rules_used": 100,
+  "n_rules_total": 196,
+  "auc": 0.688,
+  "accuracy": 0.7655,
+  "precision_yes": 0.2048,
+  "recall_yes": 0.4474,
+  "f1_yes": 0.281
+}

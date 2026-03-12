@@ -1,0 +1,554 @@
+[
+  {
+    "antecedents": [
+      "22697"
+    ],
+    "consequents": [
+      "22698"
+    ],
+    "support": 0.0228,
+    "confidence": 0.679,
+    "lift": 25.7802
+  },
+  {
+    "antecedents": [
+      "22698"
+    ],
+    "consequents": [
+      "22697"
+    ],
+    "support": 0.0228,
+    "confidence": 0.8647,
+    "lift": 25.7802
+  },
+  {
+    "antecedents": [
+      "82581"
+    ],
+    "consequents": [
+      "82580"
+    ],
+    "support": 0.0209,
+    "confidence": 0.7776,
+    "lift": 23.155
+  },
+  {
+    "antecedents": [
+      "82580"
+    ],
+    "consequents": [
+      "82581"
+    ],
+    "support": 0.0209,
+    "confidence": 0.621,
+    "lift": 23.155
+  },
+  {
+    "antecedents": [
+      "22699"
+    ],
+    "consequents": [
+      "22698"
+    ],
+    "support": 0.0215,
+    "confidence": 0.5666,
+    "lift": 21.5126
+  },
+  {
+    "antecedents": [
+      "22698"
+    ],
+    "consequents": [
+      "22699"
+    ],
+    "support": 0.0215,
+    "confidence": 0.8146,
+    "lift": 21.5126
+  },
+  {
+    "antecedents": [
+      "22699"
+    ],
+    "consequents": [
+      "22697"
+    ],
+    "support": 0.0271,
+    "confidence": 0.7156,
+    "lift": 21.3353
+  },
+  {
+    "antecedents": [
+      "22697"
+    ],
+    "consequents": [
+      "22699"
+    ],
+    "support": 0.0271,
+    "confidence": 0.8079,
+    "lift": 21.3353
+  },
+  {
+    "antecedents": [
+      "84997D"
+    ],
+    "consequents": [
+      "84997C"
+    ],
+    "support": 0.024,
+    "confidence": 0.655,
+    "lift": 19.7399
+  },
+  {
+    "antecedents": [
+      "84997C"
+    ],
+    "consequents": [
+      "84997D"
+    ],
+    "support": 0.024,
+    "confidence": 0.7238,
+    "lift": 19.7399
+  },
+  {
+    "antecedents": [
+      "84997C"
+    ],
+    "consequents": [
+      "84997B"
+    ],
+    "support": 0.021,
+    "confidence": 0.6333,
+    "lift": 18.312
+  },
+  {
+    "antecedents": [
+      "84997B"
+    ],
+    "consequents": [
+      "84997C"
+    ],
+    "support": 0.021,
+    "confidence": 0.6076,
+    "lift": 18.312
+  },
+  {
+    "antecedents": [
+      "22629"
+    ],
+    "consequents": [
+      "22630"
+    ],
+    "support": 0.0252,
+    "confidence": 0.6405,
+    "lift": 18.0613
+  },
+  {
+    "antecedents": [
+      "22630"
+    ],
+    "consequents": [
+      "22629"
+    ],
+    "support": 0.0252,
+    "confidence": 0.7099,
+    "lift": 18.0613
+  },
+  {
+    "antecedents": [
+      "22727"
+    ],
+    "consequents": [
+      "22726"
+    ],
+    "support": 0.0246,
+    "confidence": 0.6125,
+    "lift": 17.6713
+  },
+  {
+    "antecedents": [
+      "22726"
+    ],
+    "consequents": [
+      "22727"
+    ],
+    "support": 0.0246,
+    "confidence": 0.7102,
+    "lift": 17.6713
+  },
+  {
+    "antecedents": [
+      "20971"
+    ],
+    "consequents": [
+      "20972"
+    ],
+    "support": 0.0217,
+    "confidence": 0.5822,
+    "lift": 13.0326
+  },
+  {
+    "antecedents": [
+      "20972"
+    ],
+    "consequents": [
+      "20971"
+    ],
+    "support": 0.0217,
+    "confidence": 0.4857,
+    "lift": 13.0326
+  },
+  {
+    "antecedents": [
+      "22356"
+    ],
+    "consequents": [
+      "20724"
+    ],
+    "support": 0.0261,
+    "confidence": 0.6697,
+    "lift": 12.5996
+  },
+  {
+    "antecedents": [
+      "20724"
+    ],
+    "consequents": [
+      "22356"
+    ],
+    "support": 0.0261,
+    "confidence": 0.4917,
+    "lift": 12.5996
+  },
+  {
+    "antecedents": [
+      "22554"
+    ],
+    "consequents": [
+      "22551"
+    ],
+    "support": 0.0211,
+    "confidence": 0.5276,
+    "lift": 12.5291
+  },
+  {
+    "antecedents": [
+      "22551"
+    ],
+    "consequents": [
+      "22554"
+    ],
+    "support": 0.0211,
+    "confidence": 0.5,
+    "lift": 12.5291
+  },
+  {
+    "antecedents": [
+      "21928"
+    ],
+    "consequents": [
+      "21929"
+    ],
+    "support": 0.0233,
+    "confidence": 0.5449,
+    "lift": 12.1448
+  },
+  {
+    "antecedents": [
+      "21929"
+    ],
+    "consequents": [
+      "21928"
+    ],
+    "support": 0.0233,
+    "confidence": 0.5192,
+    "lift": 12.1448
+  },
+  {
+    "antecedents": [
+      "22556"
+    ],
+    "consequents": [
+      "22551"
+    ],
+    "support": 0.0201,
+    "confidence": 0.502,
+    "lift": 11.9215
+  },
+  {
+    "antecedents": [
+      "22551"
+    ],
+    "consequents": [
+      "22556"
+    ],
+    "support": 0.0201,
+    "confidence": 0.4781,
+    "lift": 11.9215
+  },
+  {
+    "antecedents": [
+      "20724"
+    ],
+    "consequents": [
+      "20723"
+    ],
+    "support": 0.0224,
+    "confidence": 0.4209,
+    "lift": 11.9096
+  },
+  {
+    "antecedents": [
+      "20723"
+    ],
+    "consequents": [
+      "20724"
+    ],
+    "support": 0.0224,
+    "confidence": 0.6331,
+    "lift": 11.9096
+  },
+  {
+    "antecedents": [
+      "20719"
+    ],
+    "consequents": [
+      "20724"
+    ],
+    "support": 0.0217,
+    "confidence": 0.5921,
+    "lift": 11.1398
+  },
+  {
+    "antecedents": [
+      "20724"
+    ],
+    "consequents": [
+      "20719"
+    ],
+    "support": 0.0217,
+    "confidence": 0.4089,
+    "lift": 11.1398
+  },
+  {
+    "antecedents": [
+      "21231"
+    ],
+    "consequents": [
+      "21232"
+    ],
+    "support": 0.0317,
+    "confidence": 0.7439,
+    "lift": 11.0165
+  },
+  {
+    "antecedents": [
+      "21232"
+    ],
+    "consequents": [
+      "21231"
+    ],
+    "support": 0.0317,
+    "confidence": 0.4701,
+    "lift": 11.0165
+  },
+  {
+    "antecedents": [
+      "21790"
+    ],
+    "consequents": [
+      "21791"
+    ],
+    "support": 0.0224,
+    "confidence": 0.4165,
+    "lift": 10.6624
+  },
+  {
+    "antecedents": [
+      "21791"
+    ],
+    "consequents": [
+      "21790"
+    ],
+    "support": 0.0224,
+    "confidence": 0.5727,
+    "lift": 10.6624
+  },
+  {
+    "antecedents": [
+      "22112"
+    ],
+    "consequents": [
+      "22114"
+    ],
+    "support": 0.0219,
+    "confidence": 0.4551,
+    "lift": 10.6073
+  },
+  {
+    "antecedents": [
+      "22114"
+    ],
+    "consequents": [
+      "22112"
+    ],
+    "support": 0.0219,
+    "confidence": 0.5112,
+    "lift": 10.6073
+  },
+  {
+    "antecedents": [
+      "22086"
+    ],
+    "consequents": [
+      "22910"
+    ],
+    "support": 0.0243,
+    "confidence": 0.439,
+    "lift": 10.4749
+  },
+  {
+    "antecedents": [
+      "22910"
+    ],
+    "consequents": [
+      "22086"
+    ],
+    "support": 0.0243,
+    "confidence": 0.5807,
+    "lift": 10.4749
+  },
+  {
+    "antecedents": [
+      "21166"
+    ],
+    "consequents": [
+      "21175"
+    ],
+    "support": 0.0233,
+    "confidence": 0.5395,
+    "lift": 10.4395
+  },
+  {
+    "antecedents": [
+      "21175"
+    ],
+    "consequents": [
+      "21166"
+    ],
+    "support": 0.0233,
+    "confidence": 0.45,
+    "lift": 10.4395
+  },
+  {
+    "antecedents": [
+      "20724"
+    ],
+    "consequents": [
+      "22355"
+    ],
+    "support": 0.0228,
+    "confidence": 0.4285,
+    "lift": 10.2827
+  },
+  {
+    "antecedents": [
+      "22355"
+    ],
+    "consequents": [
+      "20724"
+    ],
+    "support": 0.0228,
+    "confidence": 0.5466,
+    "lift": 10.2827
+  },
+  {
+    "antecedents": [
+      "82482"
+    ],
+    "consequents": [
+      "82494L"
+    ],
+    "support": 0.0345,
+    "confidence": 0.6109,
+    "lift": 10.121
+  },
+  {
+    "antecedents": [
+      "82494L"
+    ],
+    "consequents": [
+      "82482"
+    ],
+    "support": 0.0345,
+    "confidence": 0.5716,
+    "lift": 10.121
+  },
+  {
+    "antecedents": [
+      "22617"
+    ],
+    "consequents": [
+      "22138"
+    ],
+    "support": 0.021,
+    "confidence": 0.6364,
+    "lift": 10.0241
+  },
+  {
+    "antecedents": [
+      "22138"
+    ],
+    "consequents": [
+      "22617"
+    ],
+    "support": 0.021,
+    "confidence": 0.331,
+    "lift": 10.0241
+  },
+  {
+    "antecedents": [
+      "85152"
+    ],
+    "consequents": [
+      "21166"
+    ],
+    "support": 0.0201,
+    "confidence": 0.4251,
+    "lift": 9.8601
+  },
+  {
+    "antecedents": [
+      "21166"
+    ],
+    "consequents": [
+      "85152"
+    ],
+    "support": 0.0201,
+    "confidence": 0.4661,
+    "lift": 9.8601
+  },
+  {
+    "antecedents": [
+      "22383",
+      "20725"
+    ],
+    "consequents": [
+      "20726"
+    ],
+    "support": 0.0201,
+    "confidence": 0.5301,
+    "lift": 9.3001
+  },
+  {
+    "antecedents": [
+      "20728",
+      "20725"
+    ],
+    "consequents": [
+      "22384"
+    ],
+    "support": 0.0219,
+    "confidence": 0.6123,
+    "lift": 9.1488
+  }
+]

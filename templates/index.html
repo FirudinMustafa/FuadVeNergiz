@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Market Basket Analysis Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+<style>
+  :root{
+    --primary:#2563eb;
+    --accent:#10b981;
+    --dark:#1e293b;
+    --card-bg:#f8fafc;
+  }
+  body{background:#f1f5f9;font-family:'Segoe UI',sans-serif;color:var(--dark);}
+  .navbar{background:var(--primary);}
+  .navbar-brand{font-weight:700;font-size:1.3rem;color:#fff!important;}
+  .stat-card{border:none;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);
+             transition:transform .15s;}
+  .stat-card:hover{transform:translateY(-3px);}
+  .stat-icon{font-size:2rem;}
+  .section-title{font-size:1.15rem;font-weight:700;color:var(--primary);
+                  border-left:4px solid var(--primary);padding-left:.6rem;margin-bottom:1rem;}
+  .rule-badge-ant{background:#dbeafe;color:#1e40af;border-radius:6px;
+                   padding:2px 8px;margin:2px;display:inline-block;font-size:.8rem;}
+  .rule-badge-con{background:#d1fae5;color:#065f46;border-radius:6px;
+                   padding:2px 8px;margin:2px;display:inline-block;font-size:.8rem;}
+  .metric-val{font-size:1.8rem;font-weight:800;color:var(--primary);}
+  .img-plot{border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1);
+             max-width:100%;cursor:pointer;}
+  .arrow-rule{font-size:1.1rem;color:#6b7280;margin:0 6px;}
+  table.dataTable tbody tr:hover{background:#f0f9ff;}
+  .tab-content{padding-top:1.2rem;}
+  .nav-pills .nav-link.active{background:var(--primary);}
+  footer{background:var(--dark);color:#94a3b8;text-align:center;
+          padding:1rem;margin-top:3rem;font-size:.85rem;}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg mb-4">
+  <div class="container">
+    <span class="navbar-brand">🛒 Market Basket Analysis</span>
+    <span class="text-white-50 small">UCI Online Retail II Dataset</span>
+  </div>
+</nav>
+
+<div class="container pb-5">
+
+  
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="card stat-card p-3 h-100" style="border-top:4px solid #2563eb;">
+        <div class="stat-icon mb-1">📦</div>
+        <div class="text-muted small">Transactions Analysed</div>
+        <div class="metric-val">42,831</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card stat-card p-3 h-100" style="border-top:4px solid #10b981;">
+        <div class="stat-icon mb-1">👤</div>
+        <div class="text-muted small">Unique Customers</div>
+        <div class="metric-val">5,881</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card stat-card p-3 h-100" style="border-top:4px solid #f59e0b;">
+        <div class="stat-icon mb-1">🔗</div>
+        <div class="text-muted small">Association Rules Mined</div>
+        <div class="metric-val" id="kpi-rules">—</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="card stat-card p-3 h-100" style="border-top:4px solid #ef4444;">
+        <div class="stat-icon mb-1">🤖</div>
+        <div class="text-muted small">ML ROC-AUC Score</div>
+        <div class="metric-val" id="kpi-auc">—</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <ul class="nav nav-pills mb-3" id="mainTabs">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-overview">Overview</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-rules">Association Rules</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ml">ML Results</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-predict">Predict</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-howto">How It Works</button></li>
+  </ul>
+
+  <div class="tab-content">
+
+    
+    <div class="tab-pane fade show active" id="tab-overview">
+      <div class="section-title">Data Visualisations</div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Monthly Transaction Volume</div>
+            <img src="/output/plots/monthly_transactions.png" class="img-plot" alt="monthly"/>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Top 15 Most Frequent Products</div>
+            <img src="/output/plots/top_products.png" class="img-plot" alt="top products"/>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Basket Size Distribution</div>
+            <img src="/output/plots/basket_size.png" class="img-plot" alt="basket size"/>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Top 10 Countries</div>
+            <img src="/output/plots/top_countries.png" class="img-plot" alt="countries"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tab-pane fade" id="tab-rules">
+      <div class="section-title">Top Association Rules (by Lift)</div>
+      <p class="text-muted small mb-3">
+        Rules mined using the <strong>Apriori</strong> algorithm (min_support=0.02, min_confidence=0.30).
+        <br>Format: <span class="rule-badge-ant">Antecedent</span> ➜ <span class="rule-badge-con">Consequent</span>
+      </p>
+
+      
+      <div class="row g-2 mb-4" id="top5-rules"></div>
+
+      
+      <div class="card p-3 mb-4">
+        <div class="fw-semibold mb-2 text-muted small">Support vs Confidence — colour = Lift</div>
+        <img src="/output/plots/rules_scatter.png" class="img-plot" alt="scatter"/>
+      </div>
+
+      
+      <div class="card p-3">
+        <div class="fw-semibold mb-2 text-muted small">All Mined Rules (top 50)</div>
+        <div class="table-responsive">
+          <table id="rules-table" class="table table-sm table-hover w-100">
+            <thead class="table-light">
+              <tr>
+                <th>#</th><th>Antecedents</th><th>Consequents</th>
+                <th>Support</th><th>Confidence</th><th>Lift</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tab-pane fade" id="tab-ml">
+      <div class="section-title">Machine Learning — Random Forest Classifier</div>
+
+      
+      <div class="alert alert-info small mb-4">
+        <strong>Methodology:</strong>
+        Features = rule satisfaction flags per customer in <strong id="feat-period">…</strong>.
+        Label = did the customer buy product <code id="target-item">…</code> in <strong id="label-period">…</strong>?
+        The classifier predicts next-period purchases from association-rule-based features.
+      </div>
+
+      
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card stat-card p-3 text-center" style="border-top:4px solid #2563eb;">
+            <div class="text-muted small">ROC-AUC</div>
+            <div class="metric-val" id="ml-auc">—</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card stat-card p-3 text-center" style="border-top:4px solid #10b981;">
+            <div class="text-muted small">Accuracy</div>
+            <div class="metric-val" id="ml-acc">—</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card stat-card p-3 text-center" style="border-top:4px solid #f59e0b;">
+            <div class="text-muted small">Precision (Yes)</div>
+            <div class="metric-val" id="ml-prec">—</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card stat-card p-3 text-center" style="border-top:4px solid #8b5cf6;">
+            <div class="text-muted small">Recall (Yes)</div>
+            <div class="metric-val" id="ml-rec">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-5">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Confusion Matrix</div>
+            <img src="/output/plots/confusion_matrix.png" class="img-plot" alt="confusion matrix"/>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="card p-3">
+            <div class="fw-semibold mb-2 text-muted small">Feature Importances (Top 20)</div>
+            <img src="/output/plots/feature_importance.png" class="img-plot" alt="feature importance"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="tab-pane fade" id="tab-predict">
+      <div class="section-title">Make a Prediction</div>
+      <p class="text-muted small mb-3">
+        Bir müşterinin geçen ay hangi ürünleri aldığını seçin.
+        Model, bu müşterinin <strong id="pred-target-label">hedef ürünü</strong>
+        gelecek ay alıp almayacağını tahmin etsin.
+      </p>
+
+      <div class="row g-3">
+
+        
+        <div class="col-lg-7">
+          <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold">Ürün Seçimi <span class="text-muted small">(geçen ay satın alınanlar)</span></span>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" onclick="selectAll()">Tümünü Seç</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="clearAll()">Temizle</button>
+              </div>
+            </div>
+            <input type="text" id="item-search" class="form-control form-control-sm mb-3"
+                   placeholder="Ürün kodu ara..." oninput="filterItems()"/>
+            <div id="item-checkboxes"
+                 style="max-height:340px;overflow-y:auto;display:grid;
+                        grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;">
+              
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-lg-5">
+          <div class="card p-4 h-100 d-flex flex-column">
+            <div class="fw-semibold mb-3">Tahmin Sonucu</div>
+
+            
+            <div class="mb-3">
+              <div class="text-muted small mb-1">Seçilen ürünler:</div>
+              <div id="selected-summary" class="text-muted small fst-italic">Henüz seçim yapılmadı</div>
+            </div>
+
+            <button class="btn btn-primary w-100 mb-4" onclick="runPredict()">
+              Tahmin Et
+            </button>
+
+            
+            <div id="result-box" style="display:none;" class="text-center flex-grow-1 d-flex flex-column justify-content-center">
+              <div id="result-verdict" class="mb-2" style="font-size:3rem;"></div>
+              <div id="result-text" class="fw-bold fs-5 mb-2"></div>
+              <div id="result-prob" class="text-muted mb-3"></div>
+
+              
+              <div class="mb-1 d-flex justify-content-between small text-muted">
+                <span>Olasılık</span>
+                <span id="bar-pct"></span>
+              </div>
+              <div class="progress" style="height:18px;border-radius:9px;">
+                <div id="prob-bar" class="progress-bar" role="progressbar"
+                     style="width:0%;transition:width .6s ease;border-radius:9px;"></div>
+              </div>
+
+              <div id="result-rule" class="mt-3 p-2 rounded small text-start" style="background:#f8fafc;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    
+    <div class="tab-pane fade" id="tab-howto">
+      <div class="section-title">How It Works</div>
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <div class="card p-4 h-100" style="border-left:5px solid #2563eb;">
+            <h6 class="fw-bold">Step 1 — Preprocessing</h6>
+            <p class="text-muted small mb-0">
+              Load the UCI Online Retail II dataset (42,831 invoices, Dec 2009–Dec 2011).
+              Parse the <code>Items</code> field into Python lists, clean missing CustomerIDs,
+              and compute monthly aggregates. Generate exploratory plots.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 h-100" style="border-left:5px solid #10b981;">
+            <h6 class="fw-bold">Step 2 — Association Rule Mining (Apriori)</h6>
+            <p class="text-muted small mb-0">
+              Rules are mined <strong>only from historical data (before Dec 2011)</strong> —
+              the label month is never used during rule discovery, preventing data leakage.
+              Apriori runs with <em>min_support=0.02, max_len=3</em> so antecedents have
+              at most 2 items and consequents are always a single item:
+              <em>{Item1, Item2} ➜ {Item3}</em>.
+              Rules are ranked by <strong>lift</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 h-100" style="border-left:5px solid #f59e0b;">
+            <h6 class="fw-bold">Step 3 — Feature Engineering (Sliding Window)</h6>
+            <p class="text-muted small mb-0">
+              For every consecutive month pair (T → T+1) in history, each customer who
+              appears in both months becomes one training example.
+              Features = binary item flags + rule-satisfaction flags for month T.
+              Label = did the customer buy the target item in month T+1?
+              <br>This yields <strong>many more training samples</strong> than a single
+              month pair, improving model reliability.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 h-100" style="border-left:5px solid #ef4444;">
+            <h6 class="fw-bold">Step 4 — ML Classification (Random Forest)</h6>
+            <p class="text-muted small mb-0">
+              Training set: all sliding-window pairs up to Oct→Nov 2011.<br>
+              <strong>Test set (true holdout): Nov 2011 → Dec 2011</strong> — a period
+              the model has never seen.<br>
+              A <strong>Random Forest</strong> (200 trees, balanced class weights)
+              is trained and evaluated. Metrics: Accuracy, Precision, Recall, F1, ROC-AUC.
+              <br><br>This mirrors how Amazon/Trendyol predict:
+              <em>"customers who bought X+Y last month will buy Z next month."</em>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      
+      <div class="card p-4 mt-3 text-center">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 fw-semibold">
+          <span class="badge bg-primary fs-6">Raw Transactions</span>
+          <span class="arrow-rule fs-4">→</span>
+          <span class="badge bg-success fs-6">Apriori Rules</span>
+          <span class="arrow-rule fs-4">→</span>
+          <span class="badge bg-warning text-dark fs-6">Feature Matrix</span>
+          <span class="arrow-rule fs-4">→</span>
+          <span class="badge bg-danger fs-6">Random Forest</span>
+          <span class="arrow-rule fs-4">→</span>
+          <span class="badge bg-dark fs-6">Predictions</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Market Basket Analysis Dashboard &nbsp;|&nbsp; UCI Online Retail II &nbsp;|&nbsp;
+  Apriori + Random Forest
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script>
+(async () => {
+  const meta = await fetch("/api/meta").then(r => r.json());
+  const fmeta = await fetch("/api/feature_meta").then(r => r.json());
+
+  const itemCols = fmeta.item_columns;
+  const targetItem = fmeta.target_item;
+  document.getElementById("pred-target-label").textContent =
+    `"${targetItem}" ürününü`;
+
+  window.updateSummary = function() {
+    const checked = [...document.querySelectorAll(".item-cb:checked")].map(c => c.value);
+    const el = document.getElementById("selected-summary");
+    if (checked.length === 0) {
+      el.textContent = "Henüz seçim yapılmadı";
+    } else {
+      el.innerHTML = checked.map(c =>
+        `<span class="rule-badge-ant">${c}</span>`).join(" ");
+    }
+  };
+
+  window.selectAll = function() {
+    document.querySelectorAll(".item-cb").forEach(cb => cb.checked = true);
+    updateSummary();
+  };
+
+  window.clearAll = function() {
+    document.querySelectorAll(".item-cb").forEach(cb => cb.checked = false);
+    document.getElementById("result-box").style.display = "none";
+    updateSummary();
+  };
+
+  window.filterItems = function() {
+    const q = document.getElementById("item-search").value.toLowerCase();
+    document.querySelectorAll("#item-checkboxes label").forEach(lbl => {
+      lbl.style.display = lbl.querySelector(".item-code").textContent
+        .toLowerCase().includes(q) ? "" : "none";
+    });
+  };
+
+  window.runPredict = async function() {
+    const checked = [...document.querySelectorAll(".item-cb:checked")].map(c => c.value);
+    if (checked.length === 0) {
+      alert("En az bir ürün seçin.");
+      return;
+    }
+    const res = await fetch("/api/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({items: checked})
+    }).then(r => r.json());
+
+    const prob = res.probability;
+    const pct  = Math.round(prob * 100);
+    const yes  = res.prediction;
+    const box  = document.getElementById("result-box");
+
+    document.getElementById("result-verdict").textContent = yes ? "✅" : "❌";
+    document.getElementById("result-text").textContent =
+      yes
+        ? `Bu müşteri "${res.target_item}" ürününü gelecek ay alacak`
+        : `Bu müşteri "${res.target_item}" ürününü gelecek ay almayacak`;
+    document.getElementById("result-prob").textContent =
+      `Olasılık: ${pct}%  (eşik: 50%)`;
+    document.getElementById("bar-pct").textContent = `${pct}%`;
+
+    const bar = document.getElementById("prob-bar");
+    bar.style.width = pct + "%";
+    bar.style.background = yes ? "#10b981" : "#ef4444";
+
+    document.getElementById("result-rule").innerHTML =
+      `<strong>Girilen ürünler:</strong> ${checked.map(c =>
+        `<span class="rule-badge-ant">${c}</span>`).join(" ")}
+       <br><strong>Hedef ürün:</strong>
+       <span class="rule-badge-con">${res.target_item}</span>
+       <br><strong>Model tahmini:</strong> P = ${prob.toFixed(4)}
+       ${yes ? "→ <strong>Evet</strong>" : "→ <strong>Hayır</strong>"}
+       (threshold = 0.5)`;
+
+    box.style.display = "flex";
+  };
+
+  const cbContainer = document.getElementById("item-checkboxes");
+  itemCols.forEach(item => {
+    const label = document.createElement("label");
+    label.className = "d-flex align-items-center gap-1 p-1 rounded";
+    label.style.cssText = "cursor:pointer;border:1px solid #e2e8f0;font-size:.8rem;";
+    label.innerHTML = `
+      <input type="checkbox" class="item-cb" value="${item}" style="accent-color:#2563eb;">
+      <span class="item-code">${item}</span>`;
+    cbContainer.appendChild(label);
+    label.querySelector("input").addEventListener("change", updateSummary);
+  });
+
+  document.getElementById("kpi-rules").textContent = meta.n_rules_total ?? "—";
+  document.getElementById("kpi-auc").textContent   = meta.auc ?? "N/A";
+
+  document.getElementById("ml-auc").textContent    = meta.auc ?? "N/A";
+  document.getElementById("ml-acc").textContent    = meta.accuracy ?? "N/A";
+  document.getElementById("ml-prec").textContent   = meta.precision_yes ?? "N/A";
+  document.getElementById("ml-rec").textContent    = meta.recall_yes ?? "N/A";
+  document.getElementById("feat-period").textContent  = meta.feature_period;
+  document.getElementById("label-period").textContent = meta.label_period;
+  document.getElementById("target-item").textContent  = meta.target_item;
+
+  const rules = await fetch("/api/rules").then(r => r.json());
+
+  const top5 = rules.slice(0, 5);
+  const container = document.getElementById("top5-rules");
+  top5.forEach((r, i) => {
+    const ants = r.antecedents.map(a => `<span class="rule-badge-ant">${a}</span>`).join(" ");
+    const cons = r.consequents.map(c => `<span class="rule-badge-con">${c}</span>`).join(" ");
+    container.innerHTML += `
+      <div class="col-md-6 col-lg-4">
+        <div class="card p-3 h-100" style="border-top:3px solid #2563eb;">
+          <div class="small text-muted mb-1">Rule #${i+1}</div>
+          <div class="mb-2">${ants} <span class="arrow-rule">➜</span> ${cons}</div>
+          <div class="d-flex gap-3 small">
+            <span><strong>Sup:</strong> ${(r.support*100).toFixed(1)}%</span>
+            <span><strong>Conf:</strong> ${(r.confidence*100).toFixed(1)}%</span>
+            <span><strong>Lift:</strong> ${r.lift.toFixed(2)}</span>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  const tbody = document.querySelector("#rules-table tbody");
+  rules.forEach((r, i) => {
+    const ants = r.antecedents.join(", ");
+    const cons = r.consequents.join(", ");
+    tbody.innerHTML += `<tr>
+      <td>${i+1}</td>
+      <td><span class="rule-badge-ant">${ants}</span></td>
+      <td><span class="rule-badge-con">${cons}</span></td>
+      <td>${(r.support*100).toFixed(2)}%</td>
+      <td>${(r.confidence*100).toFixed(2)}%</td>
+      <td>${r.lift.toFixed(3)}</td>
+    </tr>`;
+  });
+
+  $("#rules-table").DataTable({
+    pageLength: 15,
+    order: [[5, "desc"]],
+    language: { search: "Search rules:" }
+  });
+})();
+</script>
+</body>
+</html>
